@@ -32,7 +32,7 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > open that page in those runs.
 >
 > **0.6.6, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. 0.6.4-beta showed CarPlay in a car
-> with an IHU 3.0, as its owner told us, and 0.6.2-beta had one short drive in our 3.2. New in 0.6.6, by mazzarin: the radio goes on when the app is opened, and on an
+> with an IHU 3.0, as its owner told us, and 0.6.2-beta had one short drive in our 3.2. New in 0.6.6, by mazzarin: the radio goes on when the app is opened (not in this testing version, which leaves the sound as it was before), and on an
 > IHU 3.0 CarPlay comes back after the reversing camera, and an iPhone that was connected already gets the full size without being unplugged. A test app that does the same has run
 > in one car with an IHU 3.0. The app's log also goes to the folder that other apps on the head unit can read. New since 0.6.0: CarPlay also comes back if the camera comes on again before it was back, which could close the app before. The first start asks
 > whether you want the iPhone's map on the driver display. The processor has much less to do for each picture.
@@ -126,9 +126,9 @@ Good to know:
 * If CarPlay fills only the middle of the screen, the iPhone still has the car's own size. Unplug it and connect it again. If it
   stays small, do step 1 again. With a wireless adapter, pull the adapter out of the car: as long as it is in there, the car stays
   connected to it and keeps the size, whatever the iPhone does.
-* **Use CarPlay only in this app while it runs.** The car's own CarPlay view can stay black meanwhile.
-* **To use the car's own CarPlay again**, open it, which ends this app. Then unplug the iPhone once and connect it again: until then it still sends the
-  large picture, which the car's own page cannot show.
+* **You can change between this app and the car's own CarPlay.** Open the one you want in full view, then unplug the iPhone once and connect it
+  again, or the wireless adapter: it gets the size of the page that was used last. Until then the car's own page stays black, as it cannot show the
+  large picture, and this app shows the small one in the middle of the screen. An iPhone that has the car's size works in both without unplugging.
 * The larger size is only in the head unit's memory. No file or setting of the car is changed, and a restart of the head unit
   without the app brings back the car's own size.
 * If the head unit goes down within a minute of the app's start, the next start leaves the size alone. A tap on **Use the full
