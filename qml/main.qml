@@ -227,7 +227,7 @@ Item {
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
             visible: plane.full && plane.showing && plane.pictureHeight > 0 && plane.pictureHeight < 600
             color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
-            text: "For the full size, unplug the iPhone and connect it again. If it stays small, restart the screen without the iPhone."
+            text: "For the full size, unplug the iPhone and connect it again. With a wireless adapter, unplug the adapter. If it stays small, restart the screen without it."
         }
         MouseArea { objectName: "touch"; anchors.fill: parent; enabled: plane.showing; onPressed: if (plane.full) plane.command(3, 1); onClicked: if (!plane.full) plane.toFull() }
     }
