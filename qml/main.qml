@@ -26,7 +26,7 @@ Item {
     property int sum: 0                           // with car -2: the checksum of that program, to be reported
     property int under: 0                         // 1: an IHU 3.0. It is told before `car` is
     property int size: 0                          // 0: the car's own, 1: full once the iPhone is unplugged, 2: full
-    property int live: 0                          // 0: no, 1: the iPhone is asked, 2: its picture is there, below 0: why it ended
+    property int live: 0                          // 0: no, 1: the iPhone is asked, 2: its picture is there, 3: it connects once more for the full size (an IHU 3.0), below 0: why it ended
     property int pictureHeight: 0                 // of the iPhone's picture while it is on the screen
     property int dim: 0                           // the iPhone's map on the driver display: 0 off, 1 waits for the iPhone, 2 it has to be connected again, 3 it is asked, 4 it sends none, 5 there; below 0: why not (DIM_ in carplay_core.h)
     property int dimRate: 0                       // pictures a second that were chosen, 0: never
@@ -88,6 +88,8 @@ Item {
         if (car === -1) return "The car's CarPlay program is out of reach. Nothing was changed."
         if (car === 0) return "Looking for the car's CarPlay program."
         if (setup) return "One question before the first start."
+        if (live === 3) return "The iPhone connects once more, for the full view. This takes about 10 seconds."
+        if (live === -5) return "The iPhone did not come back. Unplug it and connect it again."
         if (car === 1) return "Connect the iPhone."
         if (live === -1) return "The car's CarPlay picture was not found."
         if (live === -2) return "The car's CarPlay program did not answer."

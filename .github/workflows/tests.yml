@@ -1,0 +1,104 @@
+# The program is built once, with the compiler's cache of the last run, and everything else runs beside each other with that build. Each job installs
+# only what it needs. The unit stories take the longest by far, so they are split over several runners.
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:                         # a newer push ends the tests of the older one, except on main
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-build-${{ hashFiles('.github/workflows/tests.yml') }}      # the packages are named in here
+          restore-keys: pip-build-
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/zig
+          key: zig-0.17.1-${{ hashFiles('carplay-core/build.py', 'carplay-core/core/**', 'carplay-core/h264/**', 'carplay-core/example/**', 'carplay-core/ihu/**', 'carplay-core/third_party/**') }}
+          restore-keys: zig-0.17.1-
+      - run: pip install ziglang==0.17.1 pillow      # another compiler makes other code: note the counts of test_speed.py again when you change it
+      - run: python carplay-core/build.py --app .
+      - run: python carplay-core/build.py --app . --fake30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            build/pkg
+            build/fake30/pkg
+          if-no-files-found: error
+          retention-days: 7
+
+  unit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-unit-${{ hashFiles('.github/workflows/tests.yml') }}      # the packages are named in here
+          restore-keys: pip-unit-
+      - run: pip install "unicorn>=2"
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build
+      - run: python tests/unit.py ${{ matrix.shard }}
+
+  page:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-page-${{ hashFiles('.github/workflows/tests.yml') }}      # the packages are named in here
+          restore-keys: pip-page-
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1
+      - run: pip install PySide6-Essentials
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build
+      - run: python tests/test_page.py
+
+  tests:                             # one result for all of them
+    if: always()
+    needs: [build, unit, page]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
