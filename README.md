@@ -128,7 +128,7 @@ Good to know:
   connected to it and keeps the size, whatever the iPhone does.
 * **Use CarPlay only in this app while it runs.** The car's own CarPlay view can stay black meanwhile.
 * **To use the car's own CarPlay again**, open it, which ends this app. Then unplug the iPhone once and connect it again: until then it still sends the
-  large picture, which the car's own page cannot show. Closing this app's tile is not enough, as the app goes on in the background.
+  large picture, which the car's own page cannot show.
 * The larger size is only in the head unit's memory. No file or setting of the car is changed, and a restart of the head unit
   without the app brings back the car's own size.
 * If the head unit goes down within a minute of the app's start, the next start leaves the size alone. A tap on **Use the full
