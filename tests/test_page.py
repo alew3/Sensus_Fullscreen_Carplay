@@ -150,7 +150,7 @@ place(3); full.clear(); tell(lent=1); wait(100); tell(lent=2); wait(700); asked(
 place(4); full.clear(); tell(lent=1); place(3); wait(1700); tell(lent=2); wait(700); asked("home was pressed during a call: it stays there", 0); tell(lent=0); full.clear(); commands.clear()
 place(2); did("closing the tile ends it", (2, 0)); tell(live=0, pictureHeight=0)
 place(3); wait(600); asked("the next opening leads to full view again", 1); did("with CarPlay", (2, 1))
-place(4); tell(live=2, pictureHeight=480, size=1); look("live, small"); check("a small picture says how it gets large", part("small").isVisible())
+place(4); tell(live=2, pictureHeight=480, size=1); look("live, small"); check("a small picture says how it gets large, also with a wireless adapter", part("small").isVisible() and "adapter" in part("small").property("text"))
 place(3); check("but not in the tile", not part("small").isVisible())
 place(4); tell(size=2, live=0, pictureHeight=0); wait(1100); look("given back"); check("the iPhone gave the screen back: a button, and nothing by itself", button() == "CarPlay" and not commands, (button(), commands))
 tap("again"); did("which opens it", (2, 1)); check("and goes", not button(), button())

@@ -129,12 +129,15 @@ Good to know:
 * Opened without an iPhone, the app waits on the home screen. If the iPhone comes within two minutes, it goes to full view by
   itself. After that CarPlay starts in the tile.
 * If CarPlay fills only the middle of the screen, the iPhone still has the car's own size. Unplug it and connect it again. If it
-  stays small, do step 1 again.
+  stays small, do step 1 again. With a wireless adapter, pull the adapter out of the car: as long as it is in there, the car stays
+  connected to it and keeps the size, whatever the iPhone does.
 * **Use CarPlay only in this app while it runs.** The car's own CarPlay view can stay black meanwhile.
+* **To use the car's own CarPlay again**, open it, then unplug the iPhone once and connect it again: until then it still sends the large picture, which
+  the car's own page cannot show.
 * The larger size is only in the head unit's memory. No file or setting of the car is changed, and a restart of the head unit
   without the app brings back the car's own size.
 * If the head unit goes down within a minute of the app's start, the next start leaves the size alone. A tap on **Use the full
-  size** sets it again.
+  size** sets it again, and so does unplugging the iPhone and connecting it again.
 * The reversing camera, calls and messages of the car come first. CarPlay comes back after them, in full view if it was there before.
 * The app keeps the logs of its last three runs in its own folder on the head unit. It copies them to a USB stick only if you have
   made a folder named `CarPlay-logs` on it, and sends them nowhere. The log is also in `\HDD3\homebrew\logs\CarPlayFull` on the head unit, where other apps can read it. It does not say where you touched.
