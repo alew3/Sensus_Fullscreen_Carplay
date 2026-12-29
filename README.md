@@ -134,6 +134,7 @@ Good to know:
 * **You can change between this app and the car's own CarPlay.** Open the one you want in full view, then unplug the iPhone once and connect it
   again, or the wireless adapter: it gets the size of the page that was used last. Until then the car's own page stays black, as it cannot show the
   large picture, and this app shows the small one in the middle of the screen. An iPhone that has the car's size works in both without unplugging.
+  If this app is closed while nothing is plugged in, the next iPhone gets the car's size by itself.
 * The larger size is only in the head unit's memory. No file or setting of the car is changed, and a restart of the head unit
   without the app brings back the car's own size.
 * If the head unit goes down within a minute of the app's start, the next start leaves the size alone. A tap on **Use the full
