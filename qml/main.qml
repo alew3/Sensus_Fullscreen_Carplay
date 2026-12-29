@@ -106,11 +106,12 @@ Item {
     onDimRateChanged: if (dimRate === 30 && dim === 1) dimBest()
     onDimChanged: {
         if (dimRate === 30 && dim === 1) dimBest()
-        if (dim === -1) command(5, 1)             // it was on and did no good: not asked about at the next start
+        if (dim === -1 || dim === -6) command(5, 1)      // it was on and did no good: not asked about at the next start
     }
 
     // The iPhone learns of the map when it connects, so it is chosen while CarPlay is not on the screen.
     property string dimSays: {
+        if (dim === -6) return "The wireless adapter mixes it up with CarPlay's picture, so it was turned off."
         if (dim === -5) return "It was turned off, as CarPlay fell behind. It is tried again when the iPhone connects."
         if (dim === -4) return "No decoder could be had for it."
         if (dim === -3) return "This car has another CarPlay program. There is no map for it yet."
@@ -202,7 +203,7 @@ Item {
                     Key {
                         objectName: "dim" + index
                         width: (dimPart.width - 12) / 2; height: 84; size: 28
-                        on: index === (plane.dim > 0 || plane.dim < -3 ? 1 : 0)
+                        on: index === (plane.dim > 0 || plane.dim === -4 || plane.dim === -5 ? 1 : 0)      // these two are for one connection, the choice stays
                         label: modelData
                         onTapped: if (index) plane.dimBest(); else plane.dimOff()
                     }
@@ -225,9 +226,18 @@ Item {
             objectName: "small"
             x: 40; width: parent.width - 80
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
-            visible: plane.full && plane.showing && plane.pictureHeight > 0 && plane.pictureHeight < 600
+            visible: plane.full && plane.showing && plane.pictureHeight > 0 && plane.pictureHeight < 600 && !mixed.visible
             color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
             text: "For the full size, unplug the iPhone and connect it again. If it stays small, restart the screen without the iPhone."
+        }
+        Text {                                     // in its place: an adapter that takes the map's screen for CarPlay's sends a picture smaller than the car's own, until it is connected again
+            id: mixed
+            objectName: "mixed"
+            x: 40; width: parent.width - 80
+            anchors.bottom: parent.bottom; anchors.bottomMargin: 36
+            visible: plane.full && plane.showing && plane.dim === -6 && plane.pictureHeight > 0 && plane.pictureHeight < 480
+            color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
+            text: "For the full size, unplug the wireless adapter and connect it again. It mixes up CarPlay with the map on the driver display, so the map was turned off."
         }
         MouseArea { objectName: "touch"; anchors.fill: parent; enabled: plane.showing; onPressed: if (plane.full) plane.command(3, 1); onClicked: if (!plane.full) plane.toFull() }
     }
