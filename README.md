@@ -139,7 +139,7 @@ Good to know:
 * If the head unit goes down within a minute of the app's start, the next start leaves the size alone. A tap on **Use the full
   size** sets it again, and so does unplugging the iPhone and connecting it again.
 * The reversing camera, calls and messages of the car come first. CarPlay comes back after them, in full view if it was there before.
-* The app keeps the logs of its last three runs in its own folder on the head unit. It copies them to a USB stick only if you have
+* The app keeps the logs of its last ten runs in its own folder on the head unit. It copies them to a USB stick only if you have
   made a folder named `CarPlay-logs` on it, and sends them nowhere. The log is also in `\HDD3\homebrew\logs\CarPlayFull` on the head unit, where other apps can read it. It does not say where you touched.
 * You are responsible for driving safely and for the law where you drive.
 
