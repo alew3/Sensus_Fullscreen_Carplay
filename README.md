@@ -31,7 +31,8 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
 >
-> **0.6.7, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. New in 0.6.7, for the IHU 3.0 only: the iPhone is asked
+> **0.6.8, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. New in 0.6.8, for the IHU 3.0 only and all from mazzarin's Mjolnir 0.1.26: the pictures go straight into
+> the display, which showed 50 to 55 a second in mazzarin's car in place of about 30; until that is on, scrolling goes in even steps; and an iPhone that takes the screen by itself does not close the app any more. New in 0.6.7, for the IHU 3.0 only: the iPhone is asked
 > for up to 60 pictures a second in place of 30, and a thread of its own draws them. That is from mazzarin's [Mjolnir](https://github.com/mazzarin/sensus-apps), which scrolls more smoothly, as owners of an IHU 3.0 told us.
 > 0.6.4-beta showed CarPlay in a car
 > with an IHU 3.0, as its owner told us, and 0.6.2-beta had one short drive in our 3.2. New in 0.6.6, by mazzarin: the radio goes on when the app is opened (not in this testing version, which leaves the sound as it was before), and on an
@@ -65,7 +66,7 @@ pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
 ```
 
-This makes one file, `build/usb/CarPlayF_v0.6.7-test8.vbf`.
+This makes one file, `build/usb/CarPlayF_v0.6.8-test9.vbf`.
 
 `AA` are the version letters: two capital letters. The car skips a file whose letters it already has, so **use higher ones for
 every new file** (`AB`, `AC`, ... `BA`). Other community apps installed from USB can use the same part number (31667039), so also
@@ -95,7 +96,9 @@ If the car says *"a newer version is installed"*, build the file again with high
 * CarPlay is shown **in full view only**. The home button ends it, and the button in the tile leads back.
 * The iPhone is asked for up to 60 pictures a second. **After an update from 0.6.6 or older, unplug the iPhone once and connect it again**, as it learns the number only then. If this does not go well
   on your unit, the app goes back to 30 by itself.
-* The app's log says how evenly the pictures came and were shown while you scrolled (`[path]`). There are only times in it. If it is not smooth, please send us that log.
+* The pictures go straight into the display once drawing has gone well for 20 seconds, from the next time CarPlay comes up: after the reversing camera, or when you open the app again. The app first compares
+  them with what the unit draws, and goes back by itself if anything is not right. There is no switch for it.
+* The app's log says how evenly the pictures came and were shown while you scrolled (`[path]`, `[ways]` and `[direct]`). There are only numbers in it. If it is not smooth, please send us that log.
 * There is no map on the driver display, so the first start does not ask about it.
 * After the reversing camera CarPlay comes back by itself. This has only been tried with a test app, so please try it while parked first.
 * An iPhone that was connected before the app was opened is made to connect once more, which takes about 10 seconds. Not during a call. If it does not come

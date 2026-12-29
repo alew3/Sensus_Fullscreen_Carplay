@@ -148,6 +148,7 @@ place(4); full.clear(); tell(lent=1); wait(300); place(3); wait(200); tell(lent=
 place(4); tell(lent=0); tell(lent=1); wait(1500); place(3); wait(2600); asked("a message of the car's, which has put the app there after 1.5 seconds and stays for long: nothing before it is over", 0); tell(lent=2); wait(600); asked("then full view", 1); tell(lent=0)
 place(4); full.clear(); tell(lent=1); place(3); tell(lent=2); wait(200); tell(lent=1); wait(900); asked("the camera once more, before the way back: that comes first", 0); tell(lent=2); wait(600); asked("and full view after it", 1); tell(lent=0)
 place(4); full.clear(); tell(lent=1); tell(lent=2); place(3); wait(600); asked("the same if the end is known first", 1); tell(lent=0)
+place(4); full.clear(); tell(lent=1); wait(2650); place(3); wait(400); asked("as the camera of a car does it, on the home screen just before its end: nothing yet", 0); tell(lent=2); wait(600); asked("and then full view by itself", 1); tell(lent=0)
 place(3); full.clear(); tell(lent=1); wait(100); tell(lent=2); wait(700); asked("on the home screen before the camera: it stays there", 0); tell(lent=0)
 place(4); full.clear(); tell(lent=1); wait(2700); place(3); wait(1700); tell(lent=2); wait(700); asked("home was pressed during a call: it stays there", 0); tell(lent=0); full.clear(); commands.clear()
 place(2); did("closing the tile ends it", (2, 0)); tell(live=0, pictureHeight=0)
