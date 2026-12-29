@@ -66,7 +66,7 @@ pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
 ```
 
-This makes one file, `build/usb/CarPlayF_v0.6.8-test9.vbf`.
+This makes one file, `build/usb/CarPlayF_v0.6.8-test10.vbf`.
 
 `AA` are the version letters: two capital letters. The car skips a file whose letters it already has, so **use higher ones for
 every new file** (`AB`, `AC`, ... `BA`). Other community apps installed from USB can use the same part number (31667039), so also
@@ -121,6 +121,23 @@ The first start asks whether you want it, and says what else to do. To turn it o
 
 The iPhone's own map is there whatever is open in CarPlay, and the choice is kept. If CarPlay falls behind beside it, the map goes away until
 the iPhone connects again. To turn it off, unplug the iPhone and choose **Off**. There is no map with the car's CarPlay program `0F5D5C05`.
+
+### Pinch to zoom (a test)
+
+> [!WARNING]
+> This has not worked in any car yet. It is there to find out whether it can. It is off until you turn it on, and only for an IHU 3.2.
+
+With it the iPhone is told that this car has a touch screen for two fingers, so that a map can be zoomed with them. If your car keeps its touch screen
+in another way than expected, nothing changes and one finger works as before.
+
+1. Unplug the iPhone or the wireless adapter. **Map on the driver display** has to be **On**.
+2. In full view, choose **A** under **Pinch to zoom (test)**.
+3. Plug in a USB stick with a folder named `CarPlay-logs`, and nothing else. Wait until the app says that the car's files are saved, then pull it out.
+4. Connect the iPhone. First tap something with one finger, then pinch a map.
+5. If nothing reacts to touches, unplug the iPhone and choose **B**. If that is no better, choose **Off**.
+
+The stick then has the logs, and in the folder `car` the car's own CarPlay programs. They are needed to find out how it can work if it does not yet. They
+belong to the car's maker, so do not pass them on.
 
 Good to know:
 
