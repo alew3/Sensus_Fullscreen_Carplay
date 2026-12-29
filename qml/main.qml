@@ -28,11 +28,11 @@ Item {
     property int size: 0                          // 0: the car's own, 1: full once the iPhone is unplugged, 2: full
     property int live: 0                          // 0: no, 1: the iPhone is asked, 2: its picture is there, 3: it connects once more for the full size (an IHU 3.0), below 0: why it ended
     property int pictureHeight: 0                 // of the iPhone's picture while it is on the screen
-    property int dim: 0                           // the iPhone's map on the driver display: 0 off, 1 waits for the iPhone, 2 it has to be connected again, 3 it is asked, 4 it sends none, 5 there; below 0: why not (DIM_ in carplay_core.h)
+    property int dim: 0                           // the iPhone's map on the driver display: 0 off, 1 waits for the iPhone, 2 it has to be connected again, 3 it is asked, 4 it sends none, 5 there, 6 there is none with this wireless adapter; below 0: why not (DIM_ in carplay_core.h)
     property int dimRate: 0                       // pictures a second that were chosen, 0: never
     property int dimChip: 0                       // 1: the car's video chip decodes the map, 0: the processor
     property int route: 0                         // who guides a route: 0 nobody, 1 the iPhone, 2 the car's own navigation, which ends the iPhone's
-    property int lent: 0                          // 1: the reversing camera, a call or a dark screen has the screen, 2: for three seconds after that
+    property int lent: 0                          // 1: the reversing camera, a call, a dark screen or a message of the car's has the screen, 2: for a moment after that
     signal fullScreenAsked()
     signal command(int what, int value)           // 1: the full size, from the iPhone's next connection on; 2: show CarPlay, 0 ends it; 3: a finger comes down on it; 4: the map on the driver display, 30 or 60 a second, 0 off; 5: 1 the video chip decodes it, 0 the processor
     property bool large: size === 1 || size === 2 // what is wanted
@@ -56,7 +56,7 @@ Item {
     property bool fresh: true                     // not in full view since the app was opened
     property bool opening: false                  // just opened: goes to full view as soon as an iPhone is there
     property int was: 0                           // layoutState before this one
-    property bool returning: false                // the car took full view away for the camera or a call, and has put the app on the home screen after it
+    property bool returning: false                // the car took full view away for the camera, a call or a message, and has put the app on the home screen
     onLayoutStateChanged: {
         returning = layoutState === 3 && was === 4 && lent > 0
         was = layoutState
@@ -117,6 +117,7 @@ Item {
         if (dim === -3) return "This car has another CarPlay program. There is no map for it yet."
         if (dim === -2) return "The car's CarPlay program is out of reach."
         if (dim === -1) return "The iPhone did not connect with it, so it was turned off."
+        if (dim === 6) return "This wireless adapter cannot show it. An iPhone on the cable can."
         if (dim > 0 && route === 2) return "The car's own navigation is guiding, which ends the iPhone's route. Cancel it there."
         if (dim === 0) return "An experiment: it may stutter, freeze or stop CarPlay. If it does, turn it off here."
         if (dim === 1) return "Show the car's own map on the driver display, but start no route in it. Then connect the iPhone."
@@ -235,9 +236,9 @@ Item {
             objectName: "mixed"
             x: 40; width: parent.width - 80
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
-            visible: plane.full && plane.showing && plane.dim === -6 && plane.pictureHeight > 0 && plane.pictureHeight < 480
+            visible: plane.full && plane.showing && (plane.dim === 6 || plane.dim === -6) && plane.pictureHeight > 0 && plane.pictureHeight < 480
             color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
-            text: "For the full size, unplug the wireless adapter and connect it again. It mixes up CarPlay with the map on the driver display, so the map was turned off."
+            text: "For the full size, unplug the wireless adapter and connect it again. It mixes up CarPlay with the map on the driver display, so " + (plane.dim === 6 ? "it gets no map from then on." : "the map was turned off.")
         }
         MouseArea { objectName: "touch"; anchors.fill: parent; enabled: plane.showing; onPressed: if (plane.full) plane.command(3, 1); onClicked: if (!plane.full) plane.toFull() }
     }
