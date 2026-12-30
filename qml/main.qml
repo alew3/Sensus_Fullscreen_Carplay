@@ -153,7 +153,7 @@ Item {
         if (two === 4) return "Two fingers were sent to the iPhone."
         if (two === 3) return "The iPhone knows of two fingers. Pinch a map."
         if (two === 2) return "Unplug the iPhone and connect it again."
-        return twoMode === 2 ? "Connect the iPhone. A map turns as in the version before, to compare." : "Connect the iPhone. A map should now keep turning the way you turn it."
+        return twoMode === 2 ? "Connect the iPhone. A map turns just as the car's screen says, to compare." : "Connect the iPhone. A map should turn the way you turn it, and stay when you let go."
     }
 
     Rectangle {

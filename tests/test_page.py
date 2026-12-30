@@ -177,7 +177,7 @@ commands.clear(); tell(dim=-6); did("given up as a wireless adapter mixes it up 
 tell(dim=1); commands.clear(); tap("dim0"); did("off again, and remembered as an answer", (5, 1), (4, 0)); tell(dim=0, dimRate=0, dimChip=1); check("and that is said", part("dim0").property("on"))
 tell(dim=1, dimRate=60, dimChip=0); commands.clear(); look("pinch, off"); check("two fingers: a test, and off", [part("two%d" % i).property("on") for i in range(3)] == [True, False, False] and "A test" in part("twoSays").property("text"))
 tap("two1"); tap("two2"); tap("two0"); did("on, on with the old turning, and off again", (6, 1), (6, 2), (6, 0))
-for two, mode, words in ((-3, 1, "Turn on the map"), (1, 1, "keep turning"), (1, 2, "version before"), (2, 1, "Unplug"), (3, 2, "Pinch a map"), (4, 1, "were sent"), (-1, 1, "one finger works"), (-2, 0, "turned off"), (0, 0, "A test")):
+for two, mode, words in ((-3, 1, "Turn on the map"), (1, 1, "stay when you let go"), (1, 2, "just as the car's screen says"), (2, 1, "Unplug"), (3, 2, "Pinch a map"), (4, 1, "were sent"), (-1, 1, "one finger works"), (-2, 0, "turned off"), (0, 0, "A test")):
     tell(two=two, twoMode=mode); look("pinch %d, %d" % (two, mode)); check("what comes next is said: " + words, words in part("twoSays").property("text") and part("two%d" % mode).property("on"), part("twoSays").property("text"))
 tell(dim=0, dimRate=0, dimChip=1); commands.clear()
 tell(car=2); wait(700); tell(live=1); check("while CarPlay opens it is not there", not shown("dimPart")); tell(live=2, pictureHeight=856); check("nor over the picture", not shown("dimPart"))

@@ -134,8 +134,9 @@ and one finger works as before.
 2. In full view, choose **On** under **Pinch to zoom (test)**.
 3. Connect the iPhone. First tap something with one finger, then pinch a map.
 
-A map that is turned with two fingers sometimes went the other way all at once. **On** is meant to correct that, and has not been tried in a car yet. **Old turning** leaves the correction out, so that both can be compared: unplug the
-iPhone, choose the other one, and connect it again. If anything is worse than with **Off**, choose **Off**.
+A map that was turned with two fingers sometimes went the other way all at once, and glided on a little after the fingers had gone. **On** is meant to prevent both. Its rules come from the log of one car, and
+this version of them has not been tried in a car yet. If both fingers come down in the same moment, or one above the other, the map may begin to turn a little later. **Old turning** takes the fingers just as
+the car's screen says, so that both can be compared: unplug the iPhone, choose the other one, and connect it again. If anything is worse than with **Off**, choose **Off**.
 
 Good to know:
 
