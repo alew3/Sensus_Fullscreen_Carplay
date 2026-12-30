@@ -122,6 +122,9 @@ The first start asks whether you want it, and says what else to do. To turn it o
 The iPhone's own map is there whatever is open in CarPlay, and the choice is kept. If CarPlay falls behind beside it, the map goes away until
 the iPhone connects again. To turn it off, unplug the iPhone and choose **Off**. There is no map with the car's CarPlay program `0F5D5C05`.
 
+**With a wireless adapter** it depends on the adapter. This version tells an adapter which of the two screens is the driver display, as some other cars do. That is a test, and has not been tried in a car yet.
+If CarPlay comes up small with it, unplug the adapter and connect it again: the app remembers an adapter that cannot do it, and gives it CarPlay in full size without the map.
+
 ### Pinch to zoom (a test)
 
 > [!NOTE]
