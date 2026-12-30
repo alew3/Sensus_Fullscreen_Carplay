@@ -124,20 +124,18 @@ the iPhone connects again. To turn it off, unplug the iPhone and choose **Off**.
 
 ### Pinch to zoom (a test)
 
-> [!WARNING]
-> This has not worked in any car yet. It is there to find out whether it can. It is off until you turn it on, and only for an IHU 3.2.
+> [!NOTE]
+> This is a test, for an IHU 3.2 only. It is off until you turn it on. In one car a map could be zoomed with two fingers, with an iPhone on the cable and with a wireless adapter.
 
-With it the iPhone is told that this car has a touch screen for two fingers, so that a map can be zoomed with them. If your car keeps its touch screen
-in another way than expected, nothing changes and one finger works as before.
+With it the iPhone is told that this car has a touch screen for two fingers. If your car keeps its touch screen in another way than expected, nothing changes
+and one finger works as before.
 
 1. Unplug the iPhone or the wireless adapter. **Map on the driver display** has to be **On**.
-2. In full view, choose **A** under **Pinch to zoom (test)**.
-3. Plug in a USB stick with a folder named `CarPlay-logs`, and nothing else. Wait until the app says that the car's files are saved, then pull it out.
-4. Connect the iPhone. First tap something with one finger, then pinch a map.
-5. If nothing reacts to touches, unplug the iPhone and choose **B**. If that is no better, choose **Off**.
+2. In full view, choose **On** under **Pinch to zoom (test)**.
+3. Connect the iPhone. First tap something with one finger, then pinch a map.
 
-The stick then has the logs, and in the folder `car` the car's own CarPlay programs. They are needed to find out how it can work if it does not yet. They
-belong to the car's maker, so do not pass them on.
+A map that is turned with two fingers sometimes went the other way all at once. **On** is meant to correct that, and has not been tried in a car yet. **Old turning** leaves the correction out, so that both can be compared: unplug the
+iPhone, choose the other one, and connect it again. If anything is worse than with **Off**, choose **Off**.
 
 Good to know:
 
@@ -161,7 +159,7 @@ Good to know:
   size** sets it again, and so does unplugging the iPhone and connecting it again.
 * The reversing camera, calls and messages of the car come first. CarPlay comes back after them, in full view if it was there before.
 * The app keeps the logs of its last ten runs in its own folder on the head unit. It copies them to a USB stick only if you have
-  made a folder named `CarPlay-logs` on it, and sends them nowhere. The log is also in `\HDD3\homebrew\logs\CarPlayFull` on the head unit, where other apps can read it. It does not say where you touched.
+  made a folder named `CarPlay-logs` on it, and only while no iPhone or wireless adapter is plugged in, and sends them nowhere. The log is also in `\HDD3\homebrew\logs\CarPlayFull` on the head unit, where other apps can read it. It does not say where you touched.
 * You are responsible for driving safely and for the law where you drive.
 
 ## How it works

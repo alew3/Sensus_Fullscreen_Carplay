@@ -34,10 +34,9 @@ Item {
     property int route: 0                         // who guides a route: 0 nobody, 1 the iPhone, 2 the car's own navigation, which ends the iPhone's
     property int lent: 0                          // 1: the reversing camera, a call, a dark screen or a message of the car's has the screen, 2: for a moment after that
     property int two: 0                           // two fingers for the iPhone, to zoom a map: 0 off, 1 waits for the iPhone, 2 it has to be connected again, 3 it knows of two, 4 both were sent; -1 not possible here, -2 given up, -3 the map is off
-    property int twoWay: 0                        // which of the two ways was chosen, 0: off
-    property int files: 0                         // 1: the car's own CarPlay programs are on the USB stick
+    property int twoMode: 0                       // what was chosen: 0 off, 1 on, 2 on but without the correction for a map that is turned, to compare
     signal fullScreenAsked()
-    signal command(int what, int value)           // 1: the full size, from the iPhone's next connection on; 2: show CarPlay, 0 ends it; 3: a finger comes down on it; 4: the map on the driver display, 30 or 60 a second, 0 off; 5: 1 the video chip decodes it, 0 the processor; 6: two fingers, 0 off, 1 or 2 the way
+    signal command(int what, int value)           // 1: the full size, from the iPhone's next connection on; 2: show CarPlay, 0 ends it; 3: a finger comes down on it; 4: the map on the driver display, 30 or 60 a second, 0 off; 5: 1 the video chip decodes it, 0 the processor; 6: two fingers, 0 off, 1 on, 2 on without the correction for turning
     property bool large: size === 1 || size === 2 // what is wanted
     property bool full: layoutState === 4
     property bool shown: layoutState === 3 || layoutState === 4      // not by way of `full`, which may be a moment behind
@@ -148,13 +147,13 @@ Item {
     // A test, so it says what to do next. The car's own programs are saved with it: what cannot be found out in the car is read there.
     property string twoSays: {
         if (two === -2) return "The car's CarPlay program ended right after it, so it was turned off."
-        if (twoWay === 0) return "A test: zoom a map with two fingers. It needs the map above to be on."
+        if (twoMode === 0) return "A test: zoom a map with two fingers. It needs the map above to be on."
         if (two === -3) return "Turn on the map above first."
         if (two === -1) return "This car's touch screen is not as expected, so one finger works as before. The log has the details."
         if (two === 4) return "Two fingers were sent to the iPhone."
         if (two === 3) return "The iPhone knows of two fingers. Pinch a map."
         if (two === 2) return "Unplug the iPhone and connect it again."
-        return files ? "The car's files are on the stick. Pull it out, then connect the iPhone." : "First, with nothing else plugged in: the USB stick with the folder CarPlay-logs. Wait here until the car's files are saved."
+        return twoMode === 2 ? "Connect the iPhone. A map turns as in the version before, to compare." : "Connect the iPhone. A map should now keep turning the way you turn it."
     }
 
     Rectangle {
@@ -245,11 +244,11 @@ Item {
             Row {
                 spacing: 12
                 Repeater {
-                    model: ["Off", "A", "B"]
+                    model: ["Off", "On", "Old turning"]
                     Key {
                         objectName: "two" + index
                         width: (dimPart.width - 24) / 3; height: 84; size: 28
-                        on: index === plane.twoWay
+                        on: index === plane.twoMode
                         label: modelData
                         onTapped: plane.command(6, index)
                     }
