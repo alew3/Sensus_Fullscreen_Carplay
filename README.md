@@ -1,9 +1,10 @@
 # CarPlay Full
 
 > [!NOTE]
-> **This branch is alew3's testing version**, 0.8.5-test14: the 0.8.5 of [nis057489](https://github.com/nis057489/Sensus_Fullscreen_Carplay), with a name and an ID of its own, so that both can be installed. Only one of them can run
+> **This branch is alew3's testing version**, 0.8.5-test15: the 0.8.5 of [nis057489](https://github.com/nis057489/Sensus_Fullscreen_Carplay), with a name and an ID of its own, so that both can be installed. Only one of them can run
 > at a time. What is different: one can change between this app and the car's own CarPlay; a wireless adapter does not call up the car's own CarPlay any more; the app goes to full view whenever it is opened; the sound is as
-> before 0.6.6; and the logs of the last ten runs are kept. **None of this has been in a car in this form.** Everything below is the text of 0.8.5.
+> before 0.6.6; the logs of the last ten runs are kept; and, new in test15, the map on the driver display stays when a wireless adapter takes the screen again, and after the camera or a call. **The last one has not been in a car
+> yet.** The others ran well in a car with an IHU 3.2, as 0.8.5-test14. Everything below is the text of 0.8.5.
 
 > [!NOTE]
 > This is a cut-down copy of [Lysview](https://github.com/Lystic317/lysviewv2.0) by Zephyre195, changed in December 2026. The code
